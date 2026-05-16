@@ -1,0 +1,42 @@
+# Gradle
+.gradle/
+/build/
+**/build/
+
+# Local configuration
+local.properties
+
+# IntelliJ
+*.iml
+.idea/
+
+# Android Studio
+captures/
+.externalNativeBuild
+.cxx/
+
+# Keystore files
+*.jks
+*.keystore
+
+# Misc
+.DS_Store
+*.log
+
+# Node
+node_modules/
+
+# VSCode
+.vscode/
+
+# Generated files
+/*.apk
+/*.ap_
+
+# Debug / temporary artifacts
+tmp_apk/
+tmp_app.zip
+tmp_recospec_en_us/
+classes.jar
+dependencies_output.txt
+tmp_*

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111827">
+    <title>OnePlus Notebook</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <button id="backToShelf" class="icon-button hidden" type="button" aria-label="Back to shelf" title="Back to shelf">
+          <span aria-hidden="true">&larr;</span>
+        </button>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1 id="screenTitle">Notebook Shelf</h1>
+            <p id="saveStatus">Autosaved</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="darkModeToggle" class="icon-button" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <span aria-hidden="true">&#9680;</span>
+          </button>
+          <button id="settingsToggle" class="icon-button" type="button" aria-label="Stylus settings" title="Stylus settings">
+            <span aria-hidden="true">&#9881;</span>
+          </button>
+          <button id="newBookButton" class="primary-action" type="button">New Book</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="shelfView" class="shelf-view" aria-label="Bookshelf">
+          <div class="shelf-controls">
+            <label class="search-field">
+              <span>Search</span>
+              <input id="bookSearch" type="search" autocomplete="off" placeholder="Find a book">
+            </label>
+          </div>
+          <div id="bookShelf" class="book-shelf"></div>
+        </section>
+
+        <section id="editorView" class="editor-view hidden" aria-label="Notebook editor">
+          <aside class="tool-rail" aria-label="Drawing tools">
+            <div class="segmented-tools" role="group" aria-label="Tool selection">
+              <button class="tool-button active" data-tool="pen" type="button" aria-label="Pen" title="Pen">&#9998;</button>
+              <button class="tool-button" data-tool="highlighter" type="button" aria-label="Highlighter" title="Highlighter">&#9648;</button>
+              <button class="tool-button" data-tool="eraser" type="button" aria-label="Eraser" title="Eraser">&#9003;</button>
+              <button class="tool-button" data-tool="select" type="button" aria-label="Selection" title="Selection">&#9633;</button>
+            </div>
+
+            <div class="color-grid" id="colorGrid" aria-label="Pen colors"></div>
+
+            <label class="slider-field">
+              <span>Size</span>
+              <input id="sizeSlider" type="range" min="1" max="32" value="5">
+            </label>
+
+            <label class="slider-field">
+              <span>Haptic</span>
+              <input id="hapticSlider" type="range" min="0" max="80" value="18">
+            </label>
+
+            <button id="undoButton" class="icon-button" type="button" aria-label="Undo" title="Undo">&#8630;</button>
+            <button id="clearPageButton" class="icon-button danger" type="button" aria-label="Clear page" title="Clear page">&times;</button>
+          </aside>
+
+          <div class="notebook-stage">
+            <div class="book-strip">
+              <button id="prevPageButton" class="page-nav" type="button" aria-label="Previous page">&lsaquo;</button>
+              <div class="page-meta">
+                <input id="bookTitleInput" class="book-title-input" aria-label="Book title">
+                <span id="pageIndicator">Page 1 of 1</span>
+              </div>
+              <button id="nextPageButton" class="page-nav" type="button" aria-label="Next page">&rsaquo;</button>
+              <button id="addPageButton" class="primary-action slim" type="button">Add Page</button>
+            </div>
+
+            <div id="pageFrame" class="page-frame">
+              <canvas id="paperCanvas" class="paper-canvas" width="1600" height="1100"></canvas>
+              <div id="selectionBox" class="selection-box hidden"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <dialog id="bookDialog" class="dialog">
+        <form method="dialog" id="bookForm">
+          <h2>New Book</h2>
+          <label>
+            <span>Name</span>
+            <input id="newBookName" type="text" maxlength="48" required value="Studio Notes">
+          </label>
+          <label>
+            <span>Cover</span>
+            <select id="newBookCover">
+              <option value="cover-ink">Ink</option>
+              <option value="cover-forest">Forest</option>
+              <option value="cover-sunrise">Sunrise</option>
+              <option value="cover-plum">Plum</option>
+            </select>
+          </label>
+          <div class="dialog-actions">
+            <button value="cancel" type="button" id="cancelBookButton">Cancel</button>
+            <button class="primary-action" value="default" type="submit">Create</button>
+          </div>
+        </form>
+      </dialog>
+
+      <aside id="settingsPanel" class="settings-panel hidden" aria-label="Stylus settings">
+        <div class="panel-head">
+          <h2>Stylus</h2>
+          <button id="closeSettings" class="icon-button" type="button" aria-label="Close settings">&times;</button>
+        </div>
+        <label class="toggle-row">
+          <span>Pressure sensitivity</span>
+          <input id="pressureToggle" type="checkbox" checked>
+        </label>
+        <label class="toggle-row">
+          <span>Palm rejection</span>
+          <input id="palmToggle" type="checkbox" checked>
+        </label>
+        <label class="toggle-row">
+          <span>Barrel button eraser</span>
+          <input id="barrelToggle" type="checkbox" checked>
+        </label>
+        <label>
+          <span>Double tap action</span>
+          <select id="doubleTapSelect">
+            <option value="eraser">Toggle eraser</option>
+            <option value="color">Cycle color</option>
+            <option value="page">New page</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+        <p class="panel-note">Hardware stylus gestures depend on Android and browser support. This app listens for pen input, pressure, tilt, barrel buttons, app-level double taps, and vibration where supported.</p>
+      </aside>
+    </div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

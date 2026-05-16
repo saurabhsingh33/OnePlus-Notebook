@@ -1,0 +1,49 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.oneplusnotebook"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.oneplusnotebook"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    // Removed legacy JNI packaging so native libs are packaged normally.
+
+    buildTypes {
+        debug {
+            // Note: previously excluded arm64 native lib to avoid install errors.
+            // For handwriting recognition to work during testing, include native libs.
+        }
+    }
+
+    // Add ML Kit dependency via project dependencies block
+}
+
+dependencies {
+    // Use matching ML Kit versions that include the model-download APIs and updated native libs
+    // Use matching ML Kit versions that include the model-download APIs and updated native libs
+    implementation 'com.google.mlkit:digital-ink-recognition:19.0.0'
+    implementation 'com.google.mlkit:common:18.11.0'
+    // Model download APIs are provided by the ML Kit common artifact; avoid unresolved coordinates.
+    // WorkManager updated to a recent version to ensure PendingIntent uses FLAG_IMMUTABLE
+    implementation 'androidx.work:work-runtime:2.11.2'
+}
+
